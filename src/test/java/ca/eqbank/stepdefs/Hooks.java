@@ -50,30 +50,19 @@ public class Hooks {
     @Before
     public void browserSetUp() {
 
-        ChromeOptions options = new ChromeOptions();
-//        options.addArguments("user-data-dir=C:\\Users\\saiku\\AppData\\Local\\Google\\Chrome\\User data\\");
-//        options.addArguments("--profile-directory=Default");
-        options.addArguments("--disable-infobars");
-        options.addArguments("--start-maximized");
-        //To exclude "chrome handled by automation" info bar at top
-//        options.setExperimentalOption("excludeSwitches", new String[]{"enable-automation"});
-//        options.addArguments("--headless");
-      Map<String,Object> prefs=new HashMap<>();
-      prefs.put("savefile.default_directory","./src/test/resources/downloads");
-        prefs.put("download.default_directory","./src/test/resources/downloads");
-        prefs.put("download.prompt_for_download",false);
-//        prefs.put("profile.default_content_settings.popups",0);
-//        prefs.put("profile.default_content_settings_values.automatic_downloads",1);
-//        prefs.put("disable-popup-blocking",true);
-        options.setExperimentalOption("prefs", prefs);
 
         switch (browserType.toLowerCase()) {
             case "chrome":
-                DriverManager.setDriver();
+              DriverManager.setChromeDriver();
                 System.out.println("inside chrome case");
                 break;
             case "ie":
-//                driver = new InternetExplorerDriver();
+                DriverManager.setIeDriver();
+                System.out.println("inside Ie case");
+                break;
+            case "ff":
+                DriverManager.setFfDriver();
+                System.out.println("inside ff case");
                 break;
             case "edge":
 //                driver = new FirefoxDriver();
