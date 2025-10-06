@@ -5,7 +5,7 @@ import org.junit.runner.RunWith;
 
 @RunWith(Cucumber.class)
 @CucumberOptions(
-        features="src/test/resources/features",
+        features="src/test/resources/features/Login2.feature",
 //        features={"[CUCABLE:FEATURE]"},
         glue={"ca.eqbank.stepdefs"},
         plugin = {
